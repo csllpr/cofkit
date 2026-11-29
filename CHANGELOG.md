@@ -2,9 +2,9 @@
 
 All notable changes to `cofkit` are recorded here.
 
-Release versions use calendar versioning in `YYYY.M.D` form. The current release on `2026-10-11` is version `2026.10.11`.
+Release versions use calendar versioning in `YYYY.M.D` form. The current release on `2026-11-29` is version `2026.11.29`.
 
-## Unreleased
+## 2026.11.29
 
 ### Added
 
@@ -25,6 +25,8 @@ Release versions use calendar versioning in `YYYY.M.D` form. The current release
 - `cofkit build default-library` no longer registers single-reactive (connectivity-1) monomers by default: they terminate chains instead of bridging framework nodes, so no `*_count_1.txt` libraries are written; omitted monomers are recorded in `failures.jsonl` with status `skipped` and counted in the generated README, and the new `--include-monofunctional` flag restores the previous behavior
 
 ### Fixed
+
+- Windows builds preserve LF line endings in both checksum-verified force-field tables so the installed wheel passes verification during import.
 
 - LAMMPS UFF/DREIDING parameterization uses the same periodic aromatic bond-order assignment for atom typing and all bonded terms. Equivalent aromatic/Kekule/mixed CIFs now produce the same force-field inputs, while exported CIFs retain the supplied bond orders and periodic edges. Previously generated Kekule/mixed inputs can have different bonded parameters and should be regenerated for comparisons
 - LAMMPS framework and guest charge serialization preserves round-trip float precision instead of rounding framework charges to four decimal places and guest charges to eight significant digits. Reports, LAMMPS atom charges and output CIF charges retain the same assigned values, avoiding accumulated artificial net charge
