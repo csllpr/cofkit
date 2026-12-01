@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import re
+from collections import Counter
 from dataclasses import dataclass, field
 from math import acos, degrees, isfinite, sqrt
 from pathlib import Path
@@ -249,8 +250,31 @@ def _atoms_from_gemmi_block(block, *, source_path: Path) -> PeriodicCifAtoms:
         )
 
     info = _collect_cif_info(block)
-    if "_atom_site_label" not in info:
-        info["_atom_site_label"] = tuple(_normalize_cif_value(label) for label in labels)
+    labels = info["_atom_site_label"]
+    repeated = {label for label, count in Counter(labels).items() if count > 1}
+    if repeated:
+        # Only coordinate-only element placeholders have an unambiguous repair.
+        # Leave ambiguous labels intact for the graph loader's input validation.
+        has_endpoints = any(tag in info for tag in (
+            "_geom_bond_atom_site_label_1", "_geom_bond_atom_site_label_2",
+        ))
+        if not has_endpoints and all(
+            label == symbol for label, symbol in zip(labels, symbols) if label in repeated
+        ):
+            used = set(labels)
+            serials: Counter[str] = Counter()
+            normalized = []
+            for label in labels:
+                if label in repeated:
+                    while True:
+                        serials[label] += 1
+                        candidate = f"{label}{serials[label]}"
+                        if candidate not in used:
+                            break
+                    used.add(candidate)
+                    label = candidate
+                normalized.append(label)
+            info["_atom_site_label"] = tuple(normalized)
 
     return PeriodicCifAtoms(
         symbols=tuple(symbols),

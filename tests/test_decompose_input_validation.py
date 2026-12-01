@@ -213,3 +213,39 @@ def test_pymatgen_adapter_does_not_pick_one_disordered_species(species):
     structure = Structure(Lattice.cubic(10), [species], [[0, 0, 0]])
     with pytest.raises(CifInputError, match="disordered pymatgen site"):
         periodic_cif_atoms_from_pymatgen_structure(structure)
+
+
+@pytest.mark.parametrize("bond_columns", ["", "_geom_bond_atom_site_label_1", "_geom_bond_atom_site_label_2"])
+def test_coordinate_only_element_labels_are_disambiguated(tmp_path, bond_columns):
+    from cofkit.decompose_cif import read_periodic_cif_atoms
+
+    path = tmp_path / "element_labels.cif"
+    content = """data_crystal
+_cell_length_a 10
+_cell_length_b 10
+_cell_length_c 10
+_cell_angle_alpha 90
+_cell_angle_beta 90
+_cell_angle_gamma 90
+loop_
+_atom_site_label
+_atom_site_type_symbol
+_atom_site_fract_x
+_atom_site_fract_y
+_atom_site_fract_z
+C C 0 0 0
+C C .15 0 0
+C1 C .30 0 0
+"""
+    if bond_columns:
+        content += f"loop_\n{bond_columns}\nC\n"
+    path.write_text(content)
+    atoms = read_periodic_cif_atoms(path)
+    if bond_columns:
+        with pytest.raises(CifInputError, match="labels must be unique"):
+            _build_bonded_mol(atoms)
+    else:
+        assert atoms.info["_atom_site_label"] == ("C2", "C3", "C1")
+        assert atoms.symbols == ("C", "C", "C")
+        assert _build_bonded_mol(atoms).mol.GetNumBonds() == 2
+    assert path.read_text() == content

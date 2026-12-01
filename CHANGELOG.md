@@ -4,6 +4,10 @@ All notable changes to `cofkit` are recorded here.
 
 Release versions use calendar versioning in `YYYY.M.D` form. The current release on `2026-11-29` is version `2026.11.29`.
 
+## Unreleased
+
+- CIF decomposition assigns unique internal site labels to repeated element symbols in coordinate-only CIFs before distance-based bond inference.
+
 ## 2026.11.29
 
 ### Added
