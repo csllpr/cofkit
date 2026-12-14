@@ -48,6 +48,8 @@ packages = ["src/cofkit"]
 include = [
   "/src/cofkit",
   "/tests",
+  "/scripts/generate_rcsr_topologies.py",
+  "/docs/RCSR_TOPOLOGIES.md",
   "/docs/COFid_Specification_v1.2.md",
   "/uv.lock",
 ]

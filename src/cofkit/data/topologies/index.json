@@ -6238,20 +6238,27 @@
       "metadata": {
         "name": "bcu-b",
         "record_type": "CRYSTAL",
-        "two_monomer_compatible": null,
-        "two_monomer_modes": [],
-        "two_monomer_node_linker_modes": [],
-        "two_monomer_node_linker_reason": "asymmetric-unit edge endpoints do not resolve to an explicit periodic node quotient graph without additional space-group expansion",
-        "two_monomer_node_node_modes": [],
-        "two_monomer_node_node_reason": "asymmetric-unit edge endpoints do not resolve to an explicit periodic node quotient graph without additional space-group expansion",
-        "two_monomer_reason": "asymmetric-unit edge endpoints do not resolve to an explicit periodic node quotient graph without additional space-group expansion",
+        "two_monomer_compatible": true,
+        "two_monomer_modes": [
+          "node-node:8+8",
+          "node-linker:8+2"
+        ],
+        "two_monomer_node_linker_modes": [
+          "8+2"
+        ],
+        "two_monomer_node_linker_reason": "all node sites have connectivity 8, so a 8+2 node-linker pairing is chemically consistent",
+        "two_monomer_node_node_modes": [
+          "8+8"
+        ],
+        "two_monomer_node_node_reason": "the periodic graph supports an alternating 8+8 node-node pairing",
+        "two_monomer_reason": "supports node-node 8+8 and node-linker 8+2 two-monomer pairings",
         "workspace_file": "3d/bcu-b.cgd",
-        "zero_linker_bipartite": null,
+        "zero_linker_bipartite": true,
         "zero_linker_builder_supported": true,
-        "zero_linker_compatible": null,
-        "zero_linker_reason": "asymmetric-unit edge endpoints do not resolve to an explicit periodic node quotient graph without additional space-group expansion",
-        "zero_linker_role_count_lower_bound": null,
-        "zero_linker_scan_method": "unavailable",
+        "zero_linker_compatible": true,
+        "zero_linker_reason": "periodic node graph is bipartite",
+        "zero_linker_role_count_lower_bound": 2,
+        "zero_linker_scan_method": "quotient-graph-parity-scan",
         "zero_linker_scan_version": 3
       },
       "n_edge_definitions": 1,
@@ -11467,20 +11474,27 @@
       "metadata": {
         "name": "cds-b",
         "record_type": "CRYSTAL",
-        "two_monomer_compatible": null,
-        "two_monomer_modes": [],
-        "two_monomer_node_linker_modes": [],
-        "two_monomer_node_linker_reason": "asymmetric-unit edge endpoints do not resolve to an explicit periodic node quotient graph without additional space-group expansion",
-        "two_monomer_node_node_modes": [],
-        "two_monomer_node_node_reason": "asymmetric-unit edge endpoints do not resolve to an explicit periodic node quotient graph without additional space-group expansion",
-        "two_monomer_reason": "asymmetric-unit edge endpoints do not resolve to an explicit periodic node quotient graph without additional space-group expansion",
+        "two_monomer_compatible": true,
+        "two_monomer_modes": [
+          "node-node:4+4",
+          "node-linker:4+2"
+        ],
+        "two_monomer_node_linker_modes": [
+          "4+2"
+        ],
+        "two_monomer_node_linker_reason": "all node sites have connectivity 4, so a 4+2 node-linker pairing is chemically consistent",
+        "two_monomer_node_node_modes": [
+          "4+4"
+        ],
+        "two_monomer_node_node_reason": "the periodic graph supports an alternating 4+4 node-node pairing",
+        "two_monomer_reason": "supports node-node 4+4 and node-linker 4+2 two-monomer pairings",
         "workspace_file": "3d/cds-b.cgd",
-        "zero_linker_bipartite": null,
+        "zero_linker_bipartite": true,
         "zero_linker_builder_supported": true,
-        "zero_linker_compatible": null,
-        "zero_linker_reason": "asymmetric-unit edge endpoints do not resolve to an explicit periodic node quotient graph without additional space-group expansion",
-        "zero_linker_role_count_lower_bound": null,
-        "zero_linker_scan_method": "unavailable",
+        "zero_linker_compatible": true,
+        "zero_linker_reason": "periodic node graph is bipartite",
+        "zero_linker_role_count_lower_bound": 2,
+        "zero_linker_scan_method": "gemmi-space-group-expanded-p1-scan",
         "zero_linker_scan_version": 3
       },
       "n_edge_definitions": 2,
@@ -13142,14 +13156,14 @@
         "two_monomer_node_linker_modes": [],
         "two_monomer_node_linker_reason": "node-linker pairing requires one uniform node connectivity, but the topology contains 3, 4",
         "two_monomer_node_node_modes": [],
-        "two_monomer_node_node_reason": "the periodic graph is bipartite only through a coloring that mixes node connectivities across the two monomer roles",
-        "two_monomer_reason": "node-node: the periodic graph is bipartite only through a coloring that mixes node connectivities across the two monomer roles; node-linker: node-linker pairing requires one uniform node connectivity, but the topology contains 3, 4",
+        "two_monomer_node_node_reason": "the periodic graph is not bipartite, so a fixed-connectivity 3+4 node-node pairing is not possible",
+        "two_monomer_reason": "node-node: the periodic graph is not bipartite, so a fixed-connectivity 3+4 node-node pairing is not possible; node-linker: node-linker pairing requires one uniform node connectivity, but the topology contains 3, 4",
         "workspace_file": "2d/cpc.cgd",
-        "zero_linker_bipartite": true,
+        "zero_linker_bipartite": false,
         "zero_linker_builder_supported": true,
-        "zero_linker_compatible": true,
-        "zero_linker_reason": "periodic node graph is bipartite",
-        "zero_linker_role_count_lower_bound": 2,
+        "zero_linker_compatible": false,
+        "zero_linker_reason": "periodic node graph is not bipartite",
+        "zero_linker_role_count_lower_bound": 3,
         "zero_linker_scan_method": "gemmi-space-group-expanded-p1-scan",
         "zero_linker_scan_version": 3
       },
@@ -13162,7 +13176,7 @@
       ],
       "source_archive": "bundled-topology://2d/cpc.cgd",
       "source_member": "cpc.cgd",
-      "space_group": "Pbam"
+      "space_group": "P4/mbm"
     },
     {
       "cell_parameters": [
@@ -13767,20 +13781,20 @@
       "metadata": {
         "name": "cpr",
         "record_type": "CRYSTAL",
-        "two_monomer_compatible": null,
+        "two_monomer_compatible": false,
         "two_monomer_modes": [],
         "two_monomer_node_linker_modes": [],
-        "two_monomer_node_linker_reason": "asymmetric-unit edge endpoints do not resolve to an explicit periodic node quotient graph without additional space-group expansion",
+        "two_monomer_node_linker_reason": "node-linker pairing requires one uniform node connectivity, but the topology contains 3, 4",
         "two_monomer_node_node_modes": [],
-        "two_monomer_node_node_reason": "asymmetric-unit edge endpoints do not resolve to an explicit periodic node quotient graph without additional space-group expansion",
-        "two_monomer_reason": "asymmetric-unit edge endpoints do not resolve to an explicit periodic node quotient graph without additional space-group expansion",
+        "two_monomer_node_node_reason": "the periodic graph is not bipartite, so a fixed-connectivity 3+4 node-node pairing is not possible",
+        "two_monomer_reason": "node-node: the periodic graph is not bipartite, so a fixed-connectivity 3+4 node-node pairing is not possible; node-linker: node-linker pairing requires one uniform node connectivity, but the topology contains 3, 4",
         "workspace_file": "2d/cpr.cgd",
-        "zero_linker_bipartite": null,
+        "zero_linker_bipartite": false,
         "zero_linker_builder_supported": true,
-        "zero_linker_compatible": null,
-        "zero_linker_reason": "asymmetric-unit edge endpoints do not resolve to an explicit periodic node quotient graph without additional space-group expansion",
-        "zero_linker_role_count_lower_bound": null,
-        "zero_linker_scan_method": "unavailable",
+        "zero_linker_compatible": false,
+        "zero_linker_reason": "periodic node graph is not bipartite",
+        "zero_linker_role_count_lower_bound": 3,
+        "zero_linker_scan_method": "gemmi-space-group-expanded-p1-scan",
         "zero_linker_scan_version": 3
       },
       "n_edge_definitions": 3,
@@ -13792,7 +13806,7 @@
       ],
       "source_archive": "bundled-topology://2d/cpr.cgd",
       "source_member": "cpr.cgd",
-      "space_group": "Amm2"
+      "space_group": "Cm11"
     },
     {
       "cell_parameters": [
@@ -14341,7 +14355,7 @@
       ],
       "source_archive": "bundled-topology://2d/cqe.cgd",
       "source_member": "cqe.cgd",
-      "space_group": "P2/m"
+      "space_group": "P112/m"
     },
     {
       "cell_parameters": [
@@ -14441,20 +14455,20 @@
       "metadata": {
         "name": "cqi",
         "record_type": "CRYSTAL",
-        "two_monomer_compatible": null,
+        "two_monomer_compatible": false,
         "two_monomer_modes": [],
         "two_monomer_node_linker_modes": [],
-        "two_monomer_node_linker_reason": "asymmetric-unit edge endpoints do not resolve to an explicit periodic node quotient graph without additional space-group expansion",
+        "two_monomer_node_linker_reason": "node-linker pairing requires one uniform node connectivity, but the topology contains 3, 4",
         "two_monomer_node_node_modes": [],
-        "two_monomer_node_node_reason": "asymmetric-unit edge endpoints do not resolve to an explicit periodic node quotient graph without additional space-group expansion",
-        "two_monomer_reason": "asymmetric-unit edge endpoints do not resolve to an explicit periodic node quotient graph without additional space-group expansion",
+        "two_monomer_node_node_reason": "the periodic graph is bipartite only through a coloring that mixes node connectivities across the two monomer roles",
+        "two_monomer_reason": "node-node: the periodic graph is bipartite only through a coloring that mixes node connectivities across the two monomer roles; node-linker: node-linker pairing requires one uniform node connectivity, but the topology contains 3, 4",
         "workspace_file": "2d/cqi.cgd",
-        "zero_linker_bipartite": null,
+        "zero_linker_bipartite": true,
         "zero_linker_builder_supported": true,
-        "zero_linker_compatible": null,
-        "zero_linker_reason": "asymmetric-unit edge endpoints do not resolve to an explicit periodic node quotient graph without additional space-group expansion",
-        "zero_linker_role_count_lower_bound": null,
-        "zero_linker_scan_method": "unavailable",
+        "zero_linker_compatible": true,
+        "zero_linker_reason": "periodic node graph is bipartite",
+        "zero_linker_role_count_lower_bound": 2,
+        "zero_linker_scan_method": "gemmi-space-group-expanded-p1-scan",
         "zero_linker_scan_version": 3
       },
       "n_edge_definitions": 4,
@@ -14467,7 +14481,7 @@
       ],
       "source_archive": "bundled-topology://2d/cqi.cgd",
       "source_member": "cqi.cgd",
-      "space_group": "Pmbm"
+      "space_group": "Pmam"
     },
     {
       "cell_parameters": [
@@ -14981,7 +14995,7 @@
       ],
       "source_archive": "bundled-topology://2d/cqv.cgd",
       "source_member": "cqv.cgd",
-      "space_group": "P2/m"
+      "space_group": "P112/m"
     },
     {
       "cell_parameters": [
@@ -14997,20 +15011,20 @@
       "metadata": {
         "name": "cqx",
         "record_type": "CRYSTAL",
-        "two_monomer_compatible": null,
+        "two_monomer_compatible": false,
         "two_monomer_modes": [],
         "two_monomer_node_linker_modes": [],
-        "two_monomer_node_linker_reason": "asymmetric-unit edge endpoints do not resolve to an explicit periodic node quotient graph without additional space-group expansion",
+        "two_monomer_node_linker_reason": "node-linker pairing requires one uniform node connectivity, but the topology contains 3, 4",
         "two_monomer_node_node_modes": [],
-        "two_monomer_node_node_reason": "asymmetric-unit edge endpoints do not resolve to an explicit periodic node quotient graph without additional space-group expansion",
-        "two_monomer_reason": "asymmetric-unit edge endpoints do not resolve to an explicit periodic node quotient graph without additional space-group expansion",
+        "two_monomer_node_node_reason": "the periodic graph is not bipartite, so a fixed-connectivity 3+4 node-node pairing is not possible",
+        "two_monomer_reason": "node-node: the periodic graph is not bipartite, so a fixed-connectivity 3+4 node-node pairing is not possible; node-linker: node-linker pairing requires one uniform node connectivity, but the topology contains 3, 4",
         "workspace_file": "2d/cqx.cgd",
-        "zero_linker_bipartite": null,
+        "zero_linker_bipartite": false,
         "zero_linker_builder_supported": true,
-        "zero_linker_compatible": null,
-        "zero_linker_reason": "asymmetric-unit edge endpoints do not resolve to an explicit periodic node quotient graph without additional space-group expansion",
-        "zero_linker_role_count_lower_bound": null,
-        "zero_linker_scan_method": "unavailable",
+        "zero_linker_compatible": false,
+        "zero_linker_reason": "periodic node graph is not bipartite",
+        "zero_linker_role_count_lower_bound": 3,
+        "zero_linker_scan_method": "gemmi-space-group-expanded-p1-scan",
         "zero_linker_scan_version": 3
       },
       "n_edge_definitions": 5,
@@ -15023,7 +15037,7 @@
       ],
       "source_archive": "bundled-topology://2d/cqx.cgd",
       "source_member": "cqx.cgd",
-      "space_group": "Pmc2_1"
+      "space_group": "Pb11"
     },
     {
       "cell_parameters": [
@@ -17368,7 +17382,7 @@
       ],
       "source_archive": "bundled-topology://2d/dhb.cgd",
       "source_member": "dhb.cgd",
-      "space_group": "Pmma"
+      "space_group": "Pmam"
     },
     {
       "cell_parameters": [
@@ -22534,20 +22548,24 @@
       "metadata": {
         "name": "eta-c",
         "record_type": "CRYSTAL",
-        "two_monomer_compatible": null,
-        "two_monomer_modes": [],
-        "two_monomer_node_linker_modes": [],
-        "two_monomer_node_linker_reason": "asymmetric-unit edge endpoints do not resolve to an explicit periodic node quotient graph without additional space-group expansion",
+        "two_monomer_compatible": true,
+        "two_monomer_modes": [
+          "node-linker:3+2"
+        ],
+        "two_monomer_node_linker_modes": [
+          "3+2"
+        ],
+        "two_monomer_node_linker_reason": "all node sites have connectivity 3, so a 3+2 node-linker pairing is chemically consistent",
         "two_monomer_node_node_modes": [],
-        "two_monomer_node_node_reason": "asymmetric-unit edge endpoints do not resolve to an explicit periodic node quotient graph without additional space-group expansion",
-        "two_monomer_reason": "asymmetric-unit edge endpoints do not resolve to an explicit periodic node quotient graph without additional space-group expansion",
+        "two_monomer_node_node_reason": "the periodic graph is not bipartite, so an alternating 3+3 node-node pairing is not possible",
+        "two_monomer_reason": "supports node-linker 3+2 two-monomer pairings",
         "workspace_file": "3d/eta-c.cgd",
-        "zero_linker_bipartite": null,
+        "zero_linker_bipartite": false,
         "zero_linker_builder_supported": false,
-        "zero_linker_compatible": null,
-        "zero_linker_reason": "asymmetric-unit edge endpoints do not resolve to an explicit periodic node quotient graph without additional space-group expansion",
-        "zero_linker_role_count_lower_bound": null,
-        "zero_linker_scan_method": "unavailable",
+        "zero_linker_compatible": false,
+        "zero_linker_reason": "periodic node graph is not bipartite",
+        "zero_linker_role_count_lower_bound": 3,
+        "zero_linker_scan_method": "gemmi-space-group-expanded-p1-scan",
         "zero_linker_scan_version": 3
       },
       "n_edge_definitions": 2,
@@ -27958,7 +27976,7 @@
       ],
       "source_archive": "bundled-topology://3d/fog.cgd",
       "source_member": "fog.cgd",
-      "space_group": "R-3m"
+      "space_group": "R-3m:H"
     },
     {
       "cell_parameters": [
@@ -43056,9 +43074,9 @@
     },
     {
       "cell_parameters": [
-        4.0472,
-        4.0472,
-        4.0472,
+        4.04714,
+        4.04714,
+        4.04714,
         90.0,
         90.0,
         90.0
@@ -43068,20 +43086,20 @@
       "metadata": {
         "name": "koh",
         "record_type": "CRYSTAL",
-        "two_monomer_compatible": null,
+        "two_monomer_compatible": false,
         "two_monomer_modes": [],
         "two_monomer_node_linker_modes": [],
-        "two_monomer_node_linker_reason": "asymmetric-unit edge endpoints do not resolve to an explicit periodic node quotient graph without additional space-group expansion",
+        "two_monomer_node_linker_reason": "node-linker pairing requires one uniform node connectivity, but the topology contains 3, 6",
         "two_monomer_node_node_modes": [],
-        "two_monomer_node_node_reason": "asymmetric-unit edge endpoints do not resolve to an explicit periodic node quotient graph without additional space-group expansion",
-        "two_monomer_reason": "asymmetric-unit edge endpoints do not resolve to an explicit periodic node quotient graph without additional space-group expansion",
+        "two_monomer_node_node_reason": "the periodic graph is not bipartite, so a fixed-connectivity 3+6 node-node pairing is not possible",
+        "two_monomer_reason": "node-node: the periodic graph is not bipartite, so a fixed-connectivity 3+6 node-node pairing is not possible; node-linker: node-linker pairing requires one uniform node connectivity, but the topology contains 3, 6",
         "workspace_file": "3d/koh.cgd",
-        "zero_linker_bipartite": null,
+        "zero_linker_bipartite": false,
         "zero_linker_builder_supported": true,
-        "zero_linker_compatible": null,
-        "zero_linker_reason": "asymmetric-unit edge endpoints do not resolve to an explicit periodic node quotient graph without additional space-group expansion",
-        "zero_linker_role_count_lower_bound": null,
-        "zero_linker_scan_method": "unavailable",
+        "zero_linker_compatible": false,
+        "zero_linker_reason": "periodic node graph is not bipartite",
+        "zero_linker_role_count_lower_bound": 3,
+        "zero_linker_scan_method": "gemmi-space-group-expanded-p1-scan",
         "zero_linker_scan_version": 3
       },
       "n_edge_definitions": 3,
@@ -43985,7 +44003,7 @@
       ],
       "source_archive": "bundled-topology://2d/krv.cgd",
       "source_member": "krv.cgd",
-      "space_group": "P2/m"
+      "space_group": "P112/m"
     },
     {
       "cell_parameters": [
@@ -44029,7 +44047,7 @@
       ],
       "source_archive": "bundled-topology://2d/krv-d.cgd",
       "source_member": "krv-d.cgd",
-      "space_group": "P2/m"
+      "space_group": "P112/m"
     },
     {
       "cell_parameters": [
@@ -44077,7 +44095,7 @@
       ],
       "source_archive": "bundled-topology://2d/krw.cgd",
       "source_member": "krw.cgd",
-      "space_group": "P2/m"
+      "space_group": "P112/m"
     },
     {
       "cell_parameters": [
@@ -44124,7 +44142,7 @@
       ],
       "source_archive": "bundled-topology://2d/krw-d.cgd",
       "source_member": "krw-d.cgd",
-      "space_group": "P2/m"
+      "space_group": "P112/m"
     },
     {
       "cell_parameters": [
@@ -45833,47 +45851,6 @@
       "source_archive": "bundled-topology://3d/lll.cgd",
       "source_member": "lll.cgd",
       "space_group": "I4122"
-    },
-    {
-      "cell_parameters": [
-        5.07682,
-        5.07682,
-        1.55445,
-        90.0,
-        90.0,
-        120.0
-      ],
-      "dimensionality": "3D",
-      "id": "llw-z",
-      "metadata": {
-        "name": "llw-z",
-        "record_type": "CRYSTAL",
-        "two_monomer_compatible": false,
-        "two_monomer_modes": [],
-        "two_monomer_node_linker_modes": [],
-        "two_monomer_node_linker_reason": "node-linker pairing requires one uniform node connectivity, but the topology contains 3, 4",
-        "two_monomer_node_node_modes": [],
-        "two_monomer_node_node_reason": "the periodic graph is not bipartite, so a fixed-connectivity 3+4 node-node pairing is not possible",
-        "two_monomer_reason": "node-node: the periodic graph is not bipartite, so a fixed-connectivity 3+4 node-node pairing is not possible; node-linker: node-linker pairing requires one uniform node connectivity, but the topology contains 3, 4",
-        "workspace_file": "3d/llw-z.cgd",
-        "zero_linker_bipartite": false,
-        "zero_linker_builder_supported": true,
-        "zero_linker_compatible": false,
-        "zero_linker_reason": "periodic node graph is not bipartite",
-        "zero_linker_role_count_lower_bound": 3,
-        "zero_linker_scan_method": "gemmi-space-group-expanded-p1-scan",
-        "zero_linker_scan_version": 3
-      },
-      "n_edge_definitions": 3,
-      "n_node_definitions": 2,
-      "name": "llw-z",
-      "node_connectivities": [
-        4,
-        3
-      ],
-      "source_archive": "bundled-topology://3d/llw-z.cgd",
-      "source_member": "llw-z.cgd",
-      "space_group": "R-3m:H"
     },
     {
       "cell_parameters": [
@@ -59739,7 +59716,7 @@
       ],
       "source_archive": "bundled-topology://2d/png.cgd",
       "source_member": "png.cgd",
-      "space_group": "Pmma"
+      "space_group": "Pmam"
     },
     {
       "cell_parameters": [
@@ -60951,51 +60928,6 @@
       "source_archive": "bundled-topology://3d/pyo-a.cgd",
       "source_member": "pyo-a.cgd",
       "space_group": "P4132"
-    },
-    {
-      "cell_parameters": [
-        2.44949,
-        2.44949,
-        2.44949,
-        90.0,
-        90.0,
-        90.0
-      ],
-      "dimensionality": "3D",
-      "id": "pyr",
-      "metadata": {
-        "name": "pyr",
-        "record_type": "CRYSTAL",
-        "two_monomer_compatible": true,
-        "two_monomer_modes": [
-          "node-node:3+6"
-        ],
-        "two_monomer_node_linker_modes": [],
-        "two_monomer_node_linker_reason": "node-linker pairing requires one uniform node connectivity, but the topology contains 3, 6",
-        "two_monomer_node_node_modes": [
-          "3+6"
-        ],
-        "two_monomer_node_node_reason": "the periodic graph admits a fixed-connectivity 3+6 node-node alternation",
-        "two_monomer_reason": "supports node-node 3+6 two-monomer pairings",
-        "workspace_file": "3d/pry.cgd",
-        "zero_linker_bipartite": true,
-        "zero_linker_builder_supported": true,
-        "zero_linker_compatible": true,
-        "zero_linker_reason": "periodic node graph is bipartite",
-        "zero_linker_role_count_lower_bound": 2,
-        "zero_linker_scan_method": "quotient-graph-parity-scan",
-        "zero_linker_scan_version": 3
-      },
-      "n_edge_definitions": 1,
-      "n_node_definitions": 2,
-      "name": "pyr",
-      "node_connectivities": [
-        3,
-        6
-      ],
-      "source_archive": "bundled-topology://3d/pry.cgd",
-      "source_member": "pry.cgd",
-      "space_group": "Pa-3"
     },
     {
       "cell_parameters": [
@@ -64801,7 +64733,7 @@
       ],
       "source_archive": "bundled-topology://2d/sdc.cgd",
       "source_member": "sdc.cgd",
-      "space_group": "Pmma"
+      "space_group": "Pmam"
     },
     {
       "cell_parameters": [
@@ -64817,20 +64749,20 @@
       "metadata": {
         "name": "sdd",
         "record_type": "CRYSTAL",
-        "two_monomer_compatible": null,
+        "two_monomer_compatible": false,
         "two_monomer_modes": [],
         "two_monomer_node_linker_modes": [],
-        "two_monomer_node_linker_reason": "asymmetric-unit edge endpoints do not resolve to an explicit periodic node quotient graph without additional space-group expansion",
+        "two_monomer_node_linker_reason": "node-linker pairing requires one uniform node connectivity, but the topology contains 3, 5",
         "two_monomer_node_node_modes": [],
-        "two_monomer_node_node_reason": "asymmetric-unit edge endpoints do not resolve to an explicit periodic node quotient graph without additional space-group expansion",
-        "two_monomer_reason": "asymmetric-unit edge endpoints do not resolve to an explicit periodic node quotient graph without additional space-group expansion",
+        "two_monomer_node_node_reason": "the periodic graph is not bipartite, so a fixed-connectivity 3+5 node-node pairing is not possible",
+        "two_monomer_reason": "node-node: the periodic graph is not bipartite, so a fixed-connectivity 3+5 node-node pairing is not possible; node-linker: node-linker pairing requires one uniform node connectivity, but the topology contains 3, 5",
         "workspace_file": "2d/sdd.cgd",
-        "zero_linker_bipartite": null,
+        "zero_linker_bipartite": false,
         "zero_linker_builder_supported": true,
-        "zero_linker_compatible": null,
-        "zero_linker_reason": "asymmetric-unit edge endpoints do not resolve to an explicit periodic node quotient graph without additional space-group expansion",
-        "zero_linker_role_count_lower_bound": null,
-        "zero_linker_scan_method": "unavailable",
+        "zero_linker_compatible": false,
+        "zero_linker_reason": "periodic node graph is not bipartite",
+        "zero_linker_role_count_lower_bound": 3,
+        "zero_linker_scan_method": "gemmi-space-group-expanded-p1-scan",
         "zero_linker_scan_version": 3
       },
       "n_edge_definitions": 3,
@@ -64842,7 +64774,7 @@
       ],
       "source_archive": "bundled-topology://2d/sdd.cgd",
       "source_member": "sdd.cgd",
-      "space_group": "Amm2"
+      "space_group": "Cm11"
     },
     {
       "cell_parameters": [
@@ -64899,20 +64831,20 @@
       "metadata": {
         "name": "sdf",
         "record_type": "CRYSTAL",
-        "two_monomer_compatible": null,
+        "two_monomer_compatible": false,
         "two_monomer_modes": [],
         "two_monomer_node_linker_modes": [],
-        "two_monomer_node_linker_reason": "asymmetric-unit edge endpoints do not resolve to an explicit periodic node quotient graph without additional space-group expansion",
+        "two_monomer_node_linker_reason": "node-linker pairing requires one uniform node connectivity, but the topology contains 3, 5",
         "two_monomer_node_node_modes": [],
-        "two_monomer_node_node_reason": "asymmetric-unit edge endpoints do not resolve to an explicit periodic node quotient graph without additional space-group expansion",
-        "two_monomer_reason": "asymmetric-unit edge endpoints do not resolve to an explicit periodic node quotient graph without additional space-group expansion",
+        "two_monomer_node_node_reason": "the periodic graph is not bipartite, so a fixed-connectivity 3+5 node-node pairing is not possible",
+        "two_monomer_reason": "node-node: the periodic graph is not bipartite, so a fixed-connectivity 3+5 node-node pairing is not possible; node-linker: node-linker pairing requires one uniform node connectivity, but the topology contains 3, 5",
         "workspace_file": "2d/sdf.cgd",
-        "zero_linker_bipartite": null,
+        "zero_linker_bipartite": false,
         "zero_linker_builder_supported": true,
-        "zero_linker_compatible": null,
-        "zero_linker_reason": "asymmetric-unit edge endpoints do not resolve to an explicit periodic node quotient graph without additional space-group expansion",
-        "zero_linker_role_count_lower_bound": null,
-        "zero_linker_scan_method": "unavailable",
+        "zero_linker_compatible": false,
+        "zero_linker_reason": "periodic node graph is not bipartite",
+        "zero_linker_role_count_lower_bound": 3,
+        "zero_linker_scan_method": "gemmi-space-group-expanded-p1-scan",
         "zero_linker_scan_version": 3
       },
       "n_edge_definitions": 4,
@@ -64924,7 +64856,7 @@
       ],
       "source_archive": "bundled-topology://2d/sdf.cgd",
       "source_member": "sdf.cgd",
-      "space_group": "Pmc2_1"
+      "space_group": "Pb11"
     },
     {
       "cell_parameters": [
@@ -64982,20 +64914,20 @@
       "metadata": {
         "name": "sdh",
         "record_type": "CRYSTAL",
-        "two_monomer_compatible": null,
+        "two_monomer_compatible": false,
         "two_monomer_modes": [],
         "two_monomer_node_linker_modes": [],
-        "two_monomer_node_linker_reason": "asymmetric-unit edge endpoints do not resolve to an explicit periodic node quotient graph without additional space-group expansion",
+        "two_monomer_node_linker_reason": "node-linker pairing requires one uniform node connectivity, but the topology contains 3, 4, 5",
         "two_monomer_node_node_modes": [],
-        "two_monomer_node_node_reason": "asymmetric-unit edge endpoints do not resolve to an explicit periodic node quotient graph without additional space-group expansion",
-        "two_monomer_reason": "asymmetric-unit edge endpoints do not resolve to an explicit periodic node quotient graph without additional space-group expansion",
+        "two_monomer_node_node_reason": "node-node pairing requires at most two monomer connectivities, but the topology contains 3, 4, 5",
+        "two_monomer_reason": "node-node: node-node pairing requires at most two monomer connectivities, but the topology contains 3, 4, 5; node-linker: node-linker pairing requires one uniform node connectivity, but the topology contains 3, 4, 5",
         "workspace_file": "2d/sdh.cgd",
-        "zero_linker_bipartite": null,
+        "zero_linker_bipartite": false,
         "zero_linker_builder_supported": true,
-        "zero_linker_compatible": null,
-        "zero_linker_reason": "asymmetric-unit edge endpoints do not resolve to an explicit periodic node quotient graph without additional space-group expansion",
-        "zero_linker_role_count_lower_bound": null,
-        "zero_linker_scan_method": "unavailable",
+        "zero_linker_compatible": false,
+        "zero_linker_reason": "periodic node graph is not bipartite",
+        "zero_linker_role_count_lower_bound": 3,
+        "zero_linker_scan_method": "gemmi-space-group-expanded-p1-scan",
         "zero_linker_scan_version": 3
       },
       "n_edge_definitions": 6,
@@ -65008,7 +64940,7 @@
       ],
       "source_archive": "bundled-topology://2d/sdh.cgd",
       "source_member": "sdh.cgd",
-      "space_group": "Pmc2_1"
+      "space_group": "Pb11"
     },
     {
       "cell_parameters": [
@@ -65050,7 +64982,7 @@
       ],
       "source_archive": "bundled-topology://2d/sdi.cgd",
       "source_member": "sdi.cgd",
-      "space_group": "Pmm2"
+      "space_group": "Pm11"
     },
     {
       "cell_parameters": [
@@ -65219,7 +65151,7 @@
       ],
       "source_archive": "bundled-topology://2d/sdm.cgd",
       "source_member": "sdm.cgd",
-      "space_group": "Pmma"
+      "space_group": "Pmam"
     },
     {
       "cell_parameters": [
@@ -65277,20 +65209,20 @@
       "metadata": {
         "name": "sdo",
         "record_type": "CRYSTAL",
-        "two_monomer_compatible": null,
+        "two_monomer_compatible": false,
         "two_monomer_modes": [],
         "two_monomer_node_linker_modes": [],
-        "two_monomer_node_linker_reason": "asymmetric-unit edge endpoints do not resolve to an explicit periodic node quotient graph without additional space-group expansion",
+        "two_monomer_node_linker_reason": "node-linker pairing requires one uniform node connectivity, but the topology contains 3, 4, 5",
         "two_monomer_node_node_modes": [],
-        "two_monomer_node_node_reason": "asymmetric-unit edge endpoints do not resolve to an explicit periodic node quotient graph without additional space-group expansion",
-        "two_monomer_reason": "asymmetric-unit edge endpoints do not resolve to an explicit periodic node quotient graph without additional space-group expansion",
+        "two_monomer_node_node_reason": "node-node pairing requires at most two monomer connectivities, but the topology contains 3, 4, 5",
+        "two_monomer_reason": "node-node: node-node pairing requires at most two monomer connectivities, but the topology contains 3, 4, 5; node-linker: node-linker pairing requires one uniform node connectivity, but the topology contains 3, 4, 5",
         "workspace_file": "2d/sdo.cgd",
-        "zero_linker_bipartite": null,
+        "zero_linker_bipartite": false,
         "zero_linker_builder_supported": true,
-        "zero_linker_compatible": null,
-        "zero_linker_reason": "asymmetric-unit edge endpoints do not resolve to an explicit periodic node quotient graph without additional space-group expansion",
-        "zero_linker_role_count_lower_bound": null,
-        "zero_linker_scan_method": "unavailable",
+        "zero_linker_compatible": false,
+        "zero_linker_reason": "periodic node graph is not bipartite",
+        "zero_linker_role_count_lower_bound": 3,
+        "zero_linker_scan_method": "gemmi-space-group-expanded-p1-scan",
         "zero_linker_scan_version": 3
       },
       "n_edge_definitions": 5,
@@ -65303,7 +65235,7 @@
       ],
       "source_archive": "bundled-topology://2d/sdo.cgd",
       "source_member": "sdo.cgd",
-      "space_group": "Amm2"
+      "space_group": "Cm11"
     },
     {
       "cell_parameters": [
@@ -65345,7 +65277,7 @@
       ],
       "source_archive": "bundled-topology://2d/sdp.cgd",
       "source_member": "sdp.cgd",
-      "space_group": "Pmma"
+      "space_group": "Pmam"
     },
     {
       "cell_parameters": [
@@ -65387,7 +65319,7 @@
       ],
       "source_archive": "bundled-topology://2d/sdq.cgd",
       "source_member": "sdq.cgd",
-      "space_group": "Pmma"
+      "space_group": "Pmam"
     },
     {
       "cell_parameters": [
@@ -65608,7 +65540,7 @@
       ],
       "source_archive": "bundled-topology://2d/sdv.cgd",
       "source_member": "sdv.cgd",
-      "space_group": "Amm2"
+      "space_group": "Cm11"
     },
     {
       "cell_parameters": [
@@ -65650,7 +65582,7 @@
       ],
       "source_archive": "bundled-topology://2d/sdw.cgd",
       "source_member": "sdw.cgd",
-      "space_group": "P2/m"
+      "space_group": "P112/m"
     },
     {
       "cell_parameters": [
@@ -65737,7 +65669,7 @@
       ],
       "source_archive": "bundled-topology://2d/sdy.cgd",
       "source_member": "sdy.cgd",
-      "space_group": "Pmma"
+      "space_group": "Pmam"
     },
     {
       "cell_parameters": [
@@ -65753,20 +65685,20 @@
       "metadata": {
         "name": "sdz",
         "record_type": "CRYSTAL",
-        "two_monomer_compatible": null,
+        "two_monomer_compatible": false,
         "two_monomer_modes": [],
         "two_monomer_node_linker_modes": [],
-        "two_monomer_node_linker_reason": "asymmetric-unit edge endpoints do not resolve to an explicit periodic node quotient graph without additional space-group expansion",
+        "two_monomer_node_linker_reason": "node-linker pairing requires one uniform node connectivity, but the topology contains 3, 4, 5",
         "two_monomer_node_node_modes": [],
-        "two_monomer_node_node_reason": "asymmetric-unit edge endpoints do not resolve to an explicit periodic node quotient graph without additional space-group expansion",
-        "two_monomer_reason": "asymmetric-unit edge endpoints do not resolve to an explicit periodic node quotient graph without additional space-group expansion",
+        "two_monomer_node_node_reason": "node-node pairing requires at most two monomer connectivities, but the topology contains 3, 4, 5",
+        "two_monomer_reason": "node-node: node-node pairing requires at most two monomer connectivities, but the topology contains 3, 4, 5; node-linker: node-linker pairing requires one uniform node connectivity, but the topology contains 3, 4, 5",
         "workspace_file": "2d/sdz.cgd",
-        "zero_linker_bipartite": null,
+        "zero_linker_bipartite": false,
         "zero_linker_builder_supported": true,
-        "zero_linker_compatible": null,
-        "zero_linker_reason": "asymmetric-unit edge endpoints do not resolve to an explicit periodic node quotient graph without additional space-group expansion",
-        "zero_linker_role_count_lower_bound": null,
-        "zero_linker_scan_method": "unavailable",
+        "zero_linker_compatible": false,
+        "zero_linker_reason": "periodic node graph is not bipartite",
+        "zero_linker_role_count_lower_bound": 3,
+        "zero_linker_scan_method": "gemmi-space-group-expanded-p1-scan",
         "zero_linker_scan_version": 3
       },
       "n_edge_definitions": 11,
@@ -65782,7 +65714,7 @@
       ],
       "source_archive": "bundled-topology://2d/sdz.cgd",
       "source_member": "sdz.cgd",
-      "space_group": "Amm2"
+      "space_group": "Cm11"
     },
     {
       "cell_parameters": [
@@ -77423,7 +77355,7 @@
       ],
       "source_archive": "bundled-topology://2d/tdr.cgd",
       "source_member": "tdr.cgd",
-      "space_group": "P2/m"
+      "space_group": "P112/m"
     },
     {
       "cell_parameters": [
@@ -77565,20 +77497,20 @@
       "metadata": {
         "name": "tdv",
         "record_type": "CRYSTAL",
-        "two_monomer_compatible": null,
+        "two_monomer_compatible": false,
         "two_monomer_modes": [],
         "two_monomer_node_linker_modes": [],
-        "two_monomer_node_linker_reason": "asymmetric-unit edge endpoints do not resolve to an explicit periodic node quotient graph without additional space-group expansion",
+        "two_monomer_node_linker_reason": "node-linker pairing requires one uniform node connectivity, but the topology contains 3, 4, 5",
         "two_monomer_node_node_modes": [],
-        "two_monomer_node_node_reason": "asymmetric-unit edge endpoints do not resolve to an explicit periodic node quotient graph without additional space-group expansion",
-        "two_monomer_reason": "asymmetric-unit edge endpoints do not resolve to an explicit periodic node quotient graph without additional space-group expansion",
+        "two_monomer_node_node_reason": "node-node pairing requires at most two monomer connectivities, but the topology contains 3, 4, 5",
+        "two_monomer_reason": "node-node: node-node pairing requires at most two monomer connectivities, but the topology contains 3, 4, 5; node-linker: node-linker pairing requires one uniform node connectivity, but the topology contains 3, 4, 5",
         "workspace_file": "2d/tdv.cgd",
-        "zero_linker_bipartite": null,
+        "zero_linker_bipartite": false,
         "zero_linker_builder_supported": true,
-        "zero_linker_compatible": null,
-        "zero_linker_reason": "asymmetric-unit edge endpoints do not resolve to an explicit periodic node quotient graph without additional space-group expansion",
-        "zero_linker_role_count_lower_bound": null,
-        "zero_linker_scan_method": "unavailable",
+        "zero_linker_compatible": false,
+        "zero_linker_reason": "periodic node graph is not bipartite",
+        "zero_linker_role_count_lower_bound": 3,
+        "zero_linker_scan_method": "gemmi-space-group-expanded-p1-scan",
         "zero_linker_scan_version": 3
       },
       "n_edge_definitions": 6,
@@ -77591,7 +77523,7 @@
       ],
       "source_archive": "bundled-topology://2d/tdv.cgd",
       "source_member": "tdv.cgd",
-      "space_group": "Pmc2_1"
+      "space_group": "Pb11"
     },
     {
       "cell_parameters": [
@@ -77633,7 +77565,7 @@
       ],
       "source_archive": "bundled-topology://2d/tdw.cgd",
       "source_member": "tdw.cgd",
-      "space_group": "P2/m"
+      "space_group": "P112/m"
     },
     {
       "cell_parameters": [
@@ -77649,20 +77581,20 @@
       "metadata": {
         "name": "tdx",
         "record_type": "CRYSTAL",
-        "two_monomer_compatible": null,
+        "two_monomer_compatible": false,
         "two_monomer_modes": [],
         "two_monomer_node_linker_modes": [],
-        "two_monomer_node_linker_reason": "asymmetric-unit edge endpoints do not resolve to an explicit periodic node quotient graph without additional space-group expansion",
+        "two_monomer_node_linker_reason": "node-linker pairing requires one uniform node connectivity, but the topology contains 3, 4, 5",
         "two_monomer_node_node_modes": [],
-        "two_monomer_node_node_reason": "asymmetric-unit edge endpoints do not resolve to an explicit periodic node quotient graph without additional space-group expansion",
-        "two_monomer_reason": "asymmetric-unit edge endpoints do not resolve to an explicit periodic node quotient graph without additional space-group expansion",
+        "two_monomer_node_node_reason": "node-node pairing requires at most two monomer connectivities, but the topology contains 3, 4, 5",
+        "two_monomer_reason": "node-node: node-node pairing requires at most two monomer connectivities, but the topology contains 3, 4, 5; node-linker: node-linker pairing requires one uniform node connectivity, but the topology contains 3, 4, 5",
         "workspace_file": "2d/tdx.cgd",
-        "zero_linker_bipartite": null,
+        "zero_linker_bipartite": false,
         "zero_linker_builder_supported": true,
-        "zero_linker_compatible": null,
-        "zero_linker_reason": "asymmetric-unit edge endpoints do not resolve to an explicit periodic node quotient graph without additional space-group expansion",
-        "zero_linker_role_count_lower_bound": null,
-        "zero_linker_scan_method": "unavailable",
+        "zero_linker_compatible": false,
+        "zero_linker_reason": "periodic node graph is not bipartite",
+        "zero_linker_role_count_lower_bound": 3,
+        "zero_linker_scan_method": "gemmi-space-group-expanded-p1-scan",
         "zero_linker_scan_version": 3
       },
       "n_edge_definitions": 6,
@@ -77675,7 +77607,7 @@
       ],
       "source_archive": "bundled-topology://2d/tdx.cgd",
       "source_member": "tdx.cgd",
-      "space_group": "Pmc2_1"
+      "space_group": "Pb11"
     },
     {
       "cell_parameters": [
@@ -77717,7 +77649,7 @@
       ],
       "source_archive": "bundled-topology://2d/tdy.cgd",
       "source_member": "tdy.cgd",
-      "space_group": "Pm"
+      "space_group": "P11m"
     },
     {
       "cell_parameters": [
@@ -77733,20 +77665,20 @@
       "metadata": {
         "name": "tdz",
         "record_type": "CRYSTAL",
-        "two_monomer_compatible": null,
+        "two_monomer_compatible": false,
         "two_monomer_modes": [],
         "two_monomer_node_linker_modes": [],
-        "two_monomer_node_linker_reason": "asymmetric-unit edge endpoints do not resolve to an explicit periodic node quotient graph without additional space-group expansion",
+        "two_monomer_node_linker_reason": "node-linker pairing requires one uniform node connectivity, but the topology contains 3, 4, 5",
         "two_monomer_node_node_modes": [],
-        "two_monomer_node_node_reason": "asymmetric-unit edge endpoints do not resolve to an explicit periodic node quotient graph without additional space-group expansion",
-        "two_monomer_reason": "asymmetric-unit edge endpoints do not resolve to an explicit periodic node quotient graph without additional space-group expansion",
+        "two_monomer_node_node_reason": "node-node pairing requires at most two monomer connectivities, but the topology contains 3, 4, 5",
+        "two_monomer_reason": "node-node: node-node pairing requires at most two monomer connectivities, but the topology contains 3, 4, 5; node-linker: node-linker pairing requires one uniform node connectivity, but the topology contains 3, 4, 5",
         "workspace_file": "2d/tdz.cgd",
-        "zero_linker_bipartite": null,
+        "zero_linker_bipartite": false,
         "zero_linker_builder_supported": true,
-        "zero_linker_compatible": null,
-        "zero_linker_reason": "asymmetric-unit edge endpoints do not resolve to an explicit periodic node quotient graph without additional space-group expansion",
-        "zero_linker_role_count_lower_bound": null,
-        "zero_linker_scan_method": "unavailable",
+        "zero_linker_compatible": false,
+        "zero_linker_reason": "periodic node graph is not bipartite",
+        "zero_linker_role_count_lower_bound": 3,
+        "zero_linker_scan_method": "gemmi-space-group-expanded-p1-scan",
         "zero_linker_scan_version": 3
       },
       "n_edge_definitions": 6,
@@ -77759,7 +77691,7 @@
       ],
       "source_archive": "bundled-topology://2d/tdz.cgd",
       "source_member": "tdz.cgd",
-      "space_group": "Pmc2_1"
+      "space_group": "Pb11"
     },
     {
       "cell_parameters": [
@@ -79610,47 +79542,6 @@
         90.0,
         120.0
       ],
-      "dimensionality": "2D",
-      "id": "tfz",
-      "metadata": {
-        "name": "tfz",
-        "record_type": "CRYSTAL",
-        "two_monomer_compatible": false,
-        "two_monomer_modes": [],
-        "two_monomer_node_linker_modes": [],
-        "two_monomer_node_linker_reason": "node-linker pairing requires one uniform node connectivity, but the topology contains 3, 4",
-        "two_monomer_node_node_modes": [],
-        "two_monomer_node_node_reason": "the periodic graph is not bipartite, so a fixed-connectivity 3+4 node-node pairing is not possible",
-        "two_monomer_reason": "node-node: the periodic graph is not bipartite, so a fixed-connectivity 3+4 node-node pairing is not possible; node-linker: node-linker pairing requires one uniform node connectivity, but the topology contains 3, 4",
-        "workspace_file": "2d/tfz.cgd",
-        "zero_linker_bipartite": false,
-        "zero_linker_builder_supported": true,
-        "zero_linker_compatible": false,
-        "zero_linker_reason": "periodic node graph is not bipartite",
-        "zero_linker_role_count_lower_bound": 3,
-        "zero_linker_scan_method": "quotient-graph-parity-scan",
-        "zero_linker_scan_version": 3
-      },
-      "n_edge_definitions": 2,
-      "n_node_definitions": 2,
-      "name": "tfz",
-      "node_connectivities": [
-        3,
-        4
-      ],
-      "source_archive": "bundled-topology://2d/tfz.cgd",
-      "source_member": "tfz.cgd",
-      "space_group": "P6/mmm"
-    },
-    {
-      "cell_parameters": [
-        3.4641,
-        3.4641,
-        1.0,
-        90.0,
-        90.0,
-        120.0
-      ],
       "dimensionality": "3D",
       "id": "tfz",
       "metadata": {
@@ -79685,47 +79576,6 @@
       ],
       "source_archive": "bundled-topology://3d/tfz.cgd",
       "source_member": "tfz.cgd",
-      "space_group": "P6/mmm"
-    },
-    {
-      "cell_parameters": [
-        1.73205,
-        1.73205,
-        1.00001,
-        90.0,
-        90.0,
-        120.0
-      ],
-      "dimensionality": "2D",
-      "id": "tfz-d",
-      "metadata": {
-        "name": "tfz-d",
-        "record_type": "CRYSTAL",
-        "two_monomer_compatible": false,
-        "two_monomer_modes": [],
-        "two_monomer_node_linker_modes": [],
-        "two_monomer_node_linker_reason": "node-linker pairing requires one uniform node connectivity, but the topology contains 3, 8",
-        "two_monomer_node_node_modes": [],
-        "two_monomer_node_node_reason": "the periodic graph is not bipartite, so a fixed-connectivity 3+8 node-node pairing is not possible",
-        "two_monomer_reason": "node-node: the periodic graph is not bipartite, so a fixed-connectivity 3+8 node-node pairing is not possible; node-linker: node-linker pairing requires one uniform node connectivity, but the topology contains 3, 8",
-        "workspace_file": "2d/tfz-d.cgd",
-        "zero_linker_bipartite": false,
-        "zero_linker_builder_supported": true,
-        "zero_linker_compatible": false,
-        "zero_linker_reason": "periodic node graph is not bipartite",
-        "zero_linker_role_count_lower_bound": 3,
-        "zero_linker_scan_method": "quotient-graph-parity-scan",
-        "zero_linker_scan_version": 3
-      },
-      "n_edge_definitions": 2,
-      "n_node_definitions": 2,
-      "name": "tfz-d",
-      "node_connectivities": [
-        8,
-        3
-      ],
-      "source_archive": "bundled-topology://2d/tfz-d.cgd",
-      "source_member": "tfz-d.cgd",
       "space_group": "P6/mmm"
     },
     {

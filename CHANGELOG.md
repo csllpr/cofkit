@@ -2,7 +2,17 @@
 
 All notable changes to `cofkit` are recorded here.
 
-Release versions use calendar versioning in `YYYY.M.D` form. The current release on `2026-11-29` is version `2026.11.29`.
+Release versions use calendar versioning in `YYYY.M.D` form. The current release on `2026-12-14` is version `2026.12.14`.
+
+## 2026.12.14
+
+### Changed
+
+- Generate the bundled topology library from [pinned RCSR records](docs/RCSR_TOPOLOGIES.md). The default collection contains 192 planar and 2,401 three-dimensional IDs. Generation is a maintainer operation. Installed builds still use local data, and explicit ZIP inputs remain supported.
+
+### Fixed
+
+- Correct the symmetry settings of 31 layers for expansion in the xy plane. Keep `tfz` and `tfz-d` in 3D only. Exclude the one-periodic `lcw_component_3`, the invalid `llw-z` self-loop and the redundant `pry` copy of `pyr`.
 
 ## 2026.11.29
 

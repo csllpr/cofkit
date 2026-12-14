@@ -208,10 +208,13 @@ END
         self.assertEqual(hcb.dimensionality, "2D")
         self.assertEqual(hcb.node_connectivities, (3,))
         self.assertEqual(str(definition.metadata["source_archive"]), "bundled-topology://2d/hcb.cgd")
-        self.assertEqual(metadata["import_summary"]["2D"]["indexed_topologies"], 194)
-        self.assertGreater(metadata["import_summary"]["3D"]["indexed_topologies"], 0)
-        self.assertTrue(str(metadata["archives_found"]["3D"]).endswith(".zip"))
-        self.assertFalse(str(metadata["archives_found"]["3D"]).startswith("/"))
+        self.assertEqual(metadata["import_summary"]["2D"]["indexed_topologies"], 192)
+        self.assertEqual(metadata["import_summary"]["3D"]["indexed_topologies"], 2401)
+        self.assertEqual(metadata["archives_found"]["2D"], "RCSRnets-2019-06-01.cgd")
+        self.assertEqual(metadata["archives_found"]["3D"], "RCSRnets.cgd")
+        self.assertEqual(repository.get_index_entry("cpc").space_group, "P4/mbm")
+        self.assertEqual(repository.get_index_entry("cqi").space_group, "Pmam")
+        self.assertEqual(repository.get_index_entry("tfz").dimensionality, "3D")
 
     def test_bundled_index_precomputes_two_d_symmetry_scans_for_bulk_listing(self):
         topologies_module._DEFAULT_REPOSITORY = None

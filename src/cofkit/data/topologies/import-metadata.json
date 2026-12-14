@@ -1,35 +1,124 @@
 {
   "archives_found": {
-    "2D": "topo_2d.zip",
-    "3D": "topo_3d_1773394118915.zip"
+    "2D": "RCSRnets-2019-06-01.cgd",
+    "3D": "RCSRnets.cgd"
   },
-  "format_version": 1,
+  "format_version": 2,
+  "generator": "scripts/generate_rcsr_topologies.py",
   "import_summary": {
     "2D": {
-      "archive": "topo_2d.zip",
-      "imported_files": 194,
-      "indexed_topologies": 194,
+      "archive": "RCSRnets-2019-06-01.cgd",
+      "imported_files": 192,
+      "indexed_topologies": 192,
       "skipped_files": 0
     },
     "3D": {
-      "archive": "topo_3d_1773394118915.zip",
-      "imported_files": 2404,
-      "indexed_topologies": 2403,
-      "skipped_files": 1
+      "archive": "RCSRnets.cgd",
+      "imported_files": 2401,
+      "indexed_topologies": 2401,
+      "skipped_files": 0
     }
   },
   "notes": [
-    "Workspace-backed topology data is preferred by default when index.json is present.",
-    "2D and 3D archives have been imported into the workspace-backed topology repository.",
-    "Some CGD files may be extracted but not indexed if the parser cannot yet normalize their record format."
+    "Counts are indexed IDs. Different decorations can share an underlying graph.",
+    "June graph IDs describe component keys, never lookup aliases.",
+    "The two tfz records are 3D only. The duplicate pry filename was never an independent ID."
+  ],
+  "optional_layers_omitted": [
+    "bil",
+    "dhe",
+    "dhf",
+    "dhg",
+    "dhh",
+    "hbt",
+    "hnf",
+    "jvh"
   ],
   "skipped_files": {
     "2D": [],
-    "3D": [
-      {
-        "error": "ValueError: node record does not contain 3 coordinates: ('V1', '2', '0.00000')",
-        "member": "topo_3d/lcw_component_3.cgd"
-      }
-    ]
+    "3D": []
+  },
+  "sources": {
+    "3dall.txt": {
+      "sha256": "59b8c29b6676d5a1fc3cd2bece13eb6743db86f44a66ee1a75edd4a3d277310c",
+      "url": "https://raw.githubusercontent.com/rcsr-net/RCSR-content/104373cd3ecae76b77ca130802b3bf624afddc20/public/data/3dall.txt"
+    },
+    "RCSRnets-2019-06-01.cgd": {
+      "sha256": "1b089dd3c6bb55b4d28a3b676da39c681b88de1a4b877e774e18060ddc217d14",
+      "url": "https://raw.githubusercontent.com/rcsr-net/RCSR-content/580316c9352b747f5c309a93acd21a3a2b4034a3/public/downloads/RCSRnets-2019-06-01.cgd"
+    },
+    "RCSRnets.cgd": {
+      "sha256": "14ac4d1c32f6aed4bc06ad26ad5a545144740f88a56ebb4e0c2059a3717b7493",
+      "url": "https://raw.githubusercontent.com/rcsr-net/RCSR-content/104373cd3ecae76b77ca130802b3bf624afddc20/public/downloads/RCSRnets.cgd"
+    }
+  },
+  "volume_exclusions": {
+    "dng": "Outside historical roster",
+    "lcw_component_3": "One-periodic component",
+    "llw-z": "Zero-displacement self-loop in the historical definition",
+    "moo-a": "Outside historical roster, alternate atom syntax",
+    "snv-x*": "Outside historical roster",
+    "yfp": "Outside historical roster, joined to the end of yfo"
+  },
+  "volume_june_graph_ids": {
+    "ast-a": "ats-a",
+    "bcu-b": "bcu",
+    "bph": "raa",
+    "cds-b": "cds",
+    "cua-d": "cal-d",
+    "cuz": "eye",
+    "dnadnj-a": "dna",
+    "dnv": "dnc",
+    "eta-c": "eta",
+    "fff-a": "tfy-a",
+    "fnf": "dnf",
+    "ftee-a": "tee-a",
+    "mhq": "ftw",
+    "nia-a-d": "nia-d-a",
+    "raf": "raa",
+    "rag": "rab",
+    "sod-b": "sod",
+    "test-": "dnb",
+    "twf-t": "ftw-t",
+    "xbo": "zbd",
+    "ydq": "ydq-a"
+  },
+  "volume_legacy_keys_only": [
+    "msx",
+    "pti",
+    "tfm",
+    "xay"
+  ],
+  "volume_name_repairs": {
+    "\"rae CGD2014-2-\"": "rae",
+    "\"rkf": "rkf",
+    "\"xby; xby\"": "xby",
+    "\"zbr": "zbr"
+  },
+  "volume_source_overrides": {
+    "bcu-b": "3dall.txt",
+    "cds-b": "3dall.txt",
+    "eta-c": "3dall.txt",
+    "koh": "RCSRnets-2019-06-01.cgd",
+    "sod-b": "3dall.txt"
+  },
+  "xy_settings": {
+    "c2mm": "Cmmm",
+    "cm": "Cm11",
+    "p1": "P11m",
+    "p2": "P112/m",
+    "p2gg": "Pbam",
+    "p2mg": "Pmam",
+    "p2mm": "Pmmm",
+    "p3": "P-6",
+    "p31m": "P-62m",
+    "p3m1": "P-6m2",
+    "p4": "P4/m",
+    "p4gm": "P4/mbm",
+    "p4mm": "P4/mmm",
+    "p6": "P6/m",
+    "p6mm": "P6/mmm",
+    "pg": "Pb11",
+    "pm": "Pm11"
   }
 }

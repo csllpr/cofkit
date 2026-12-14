@@ -22,6 +22,8 @@
   - topology hints, repository-backed net compatibility checks, and net planning
 - `cofkit.topology_importers`
   - dependency-free RCSR CGD-style archive parsing and archive discovery/configuration
+- `cofkit.topology_data`
+  - index generation from local CGDs and loading of index entries, full definitions and import metadata
 - `cofkit.topology_index`
   - topology definition and index dataclasses
 - `cofkit.topology_repository`
@@ -136,10 +138,10 @@ See [CURRENT_SCOPE.md](docs/CURRENT_SCOPE.md) for supported workflows and limita
 
 ## Topology flow
 
-1. `RCSRArchiveImporter` parses zip members or extracted `.cgd` files containing CGD-like `CRYSTAL` records.
-2. Bundled topology data lives under `src/cofkit/data/topologies/` with extracted `2d/` and `3d/` directories plus an `index.json` metadata cache.
-3. The bundled index now precomputes chemistry-facing `two_monomer_*` compatibility metadata plus lower-level `zero_linker_*` periodic-graph diagnostics, and `cofkit.topology_data` can rebuild that cache directly from the extracted `.cgd` files when the scan logic changes.
-4. `TopologyRepository` prefers that bundled index by default and lazily loads full topology definitions from the extracted `.cgd` files, reusing its parsed index and resolved data-root snapshot. Creating a new repository refreshes that snapshot. Symmetry expansion and decomposition's derived graphs share a bounded preparation-cache budget; keys include the expansion's structural inputs, and coordinate lookup preserves the original tolerance and first-match order through conservative spatial candidates.
+1. Maintainers generate the bundled CGDs from pinned RCSR source records with [scripts/generate_rcsr_topologies.py](scripts/generate_rcsr_topologies.py). The generator chooses symmetry settings for layers in the xy plane and preserves the historical meaning of 3D IDs.
+2. `RCSRArchiveImporter` reads `CRYSTAL` records from CGDs in the generated `2d/` and `3d/` directories under `src/cofkit/data/topologies/` or from explicitly supplied ZIP archives.
+3. `cofkit.topology_data` builds `index.json` from CGD files. The index includes `two_monomer_*` compatibility metadata and `zero_linker_*` periodic-graph diagnostics.
+4. `TopologyRepository` uses the bundled index by default and lazily loads full topology definitions from local CGDs. Creating a new repository refreshes its index and data-root snapshot. Symmetry expansion and decomposition's derived graphs share a bounded preparation-cache budget. Keys include the expansion's structural inputs, and coordinate lookup preserves the original tolerance and first-match order through conservative spatial candidates.
 5. `NetPlanner` prefilters index entries by target dimensionality and sorted monomer connectivities.
 6. `cofkit.single_node_topologies` currently expands the supported one-node `2D` nets (`hcb`, `hca`, `fes`, `fxt`, plus explicit high-connectivity opt-ins) into explicit `P1` cells for batch and direct single-pair generation.
 7. `cofkit.single_node_topologies_3d` currently expands the first supported one-node `3D` family (`dia`, `pcu`) into explicit primitive cells for high-connectivity generation.
@@ -149,7 +151,7 @@ See [CURRENT_SCOPE.md](docs/CURRENT_SCOPE.md) for supported workflows and limita
 11. Explicit external archive paths still work through `TopologyRepository.from_rcsr_archives(...)` and the archive discovery helpers, but they are optional advanced inputs rather than required setup.
 12. If no real topology matches, builtin hints remain available as fallback.
 
-The current bundled repository contains 194 indexed `2D` topologies and 2403 indexed `3D` topologies, with one extracted `3D` CGD file currently recorded as unsupported by the parser.
+The default [RCSR library](docs/RCSR_TOPOLOGIES.md) has 192 planar and 2,401 three-dimensional IDs. Both dimensions share one lookup namespace. The builder determines eligibility for a specific monomer pair.
 
 ## Practical chemistry surface
 

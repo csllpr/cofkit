@@ -15,9 +15,20 @@ Open-ended stacking search is out of scope. Named ring-forming bilayers can be r
 
 ## Topology repository
 
-The topology layer now has three levels:
+COFKit reads its bundled index and CGD files offline. Maintainers use the
+[RCSR generation guide](RCSR_TOPOLOGIES.md) to rebuild these files from
+pinned records. The default set retains 2,401 historical 3D identifiers and
+192 planar nets. Passing `--all-layers` to the generator writes a separate
+collection with 200 layers. Counts refer to identifiers, since distinct
+IDs can describe the same underlying periodic graph.
 
-- `RCSRArchiveImporter` parses CGD-style topology records from RCSR zip bundles.
+Each planar record retains both in-plane coordinates and the lattice
+translations of its edge endpoints. The extra cell axis is perpendicular
+to the layer, with all sites at `z = 0`. The chosen space-group setting
+must reproduce the original plane-group operations on xy. The unit height
+of this auxiliary axis does not specify the physical stacking distance.
+
+- `RCSRArchiveImporter` parses individual CGD files and explicitly supplied ZIP archives.
 - `TopologyRepository` stores an index of available topologies and loads full definitions by id.
 - `NetPlanner` filters repository index entries by dimensionality and monomer connectivity before it builds plans.
 
