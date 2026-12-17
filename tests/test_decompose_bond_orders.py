@@ -1,4 +1,4 @@
-"""ReDD-COFFEE regressions with independently labeled linkage edges."""
+"""Synthetic quinoid-imine regressions with independently labeled linkage edges."""
 
 import gzip
 import json
@@ -15,7 +15,7 @@ from cofkit import decompose_events as events
 from cofkit.decompose_bond_orders import normalize_imine_bond_orders
 
 
-FIXTURES = Path(__file__).parent / "fixtures" / "redd_coffee"
+FIXTURES = Path(__file__).parent / "fixtures" / "quinoid_imine"
 SAMPLES = json.loads((FIXTURES / "manifest.json").read_text())
 
 
@@ -60,7 +60,7 @@ def test_recovers_labeled_linkages_and_binary_precursors(sample):
 
     detected = events.detect_linkage_events(repaired)
     imines = tuple(event for event in detected.events if event.family == "imine")
-    # The oracle is the CHK force-field serial boundary, not the repair's
+    # The oracle is the independent pre-perturbation linkage set, not the repair's
     # distance rules, matching result, or desired species count.
     assert {tuple(sorted(event.atoms)) for event in imines} == {
         tuple(pair) for pair in record["expected_cuts"]

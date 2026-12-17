@@ -2,16 +2,16 @@
   "schema_version": 1,
   "forcefields": [
     {
-      "id": "uff-openbabel-3.1.0-cofkit-1.0",
+      "id": "uff-standard-1992-cofkit-1.0",
       "family": "uff",
-      "variant": "openbabel-3.1.0-cofkit",
+      "variant": "standard-1992-cofkit",
       "version": "1.0",
-      "display_name": "UFF (Open Babel 3.1.0 / cofkit)",
+      "display_name": "UFF (standard 1992 / cofkit)",
       "default_for_family": true,
-      "aliases": [],
+      "aliases": ["uff-openbabel-3.1.0-cofkit-1.0"],
       "scope": "framework",
       "parameter_source": {
-        "description": "UFF parameters from the bundled Open Babel 3.1.0 UFF.prm table; cofkit evaluates bonded terms with its LAMMPS exporter.",
+        "description": "Paper-backed standard UFF Table I parameters (Rappe et al., 1992); cofkit evaluates bonded terms with its LAMMPS exporter.",
         "citations": [
           {
             "role": "forcefield_definition",
@@ -25,9 +25,9 @@
         "artifacts": [
           {
             "role": "parameter_table",
-            "path": "data/forcefields/openbabel/3.1.0/UFF.prm",
-            "sha256": "934cb0e2ee1ef2102b2ae8dba74b1e9853b299bd7e26f695fb1fe6e55727bdc5",
-            "provenance": "Bundled Open Babel 3.1.0 UFF.prm; its header states that the numerical parameters came from the RDKit implementation."
+            "path": "_uff_reference.py",
+            "sha256": "fd21a9e2856288eae1b3d8602c33082aad5ba97e8408bcf789c9e68f2683b7a8",
+            "provenance": "cofkit's embedded UFF Table I parameter table (Rappe et al., J. Am. Chem. Soc. 1992, 114, 10024-10035, DOI 10.1021/ja00051a040), cross-checked against BSD-3-Clause RDKit UFF definitions."
           }
         ]
       },
@@ -108,14 +108,14 @@
         },
         "notes": [
           "Backend element coverage is a mechanical parameter/typing boundary, not a validation claim for every coordination environment.",
-          "The bundled Open Babel table uses the legacy type label Lw6+3 for lawrencium; Lr is not claimed as supported by the current typing path."
+          "The embedded UFF Table I table uses the legacy type label Lw6+3 for lawrencium; Lr is not claimed as supported by the current typing path."
         ]
       },
       "license": {
-        "status": "unreviewed",
+        "status": "verified",
         "identifier": null,
-        "source_url": "https://github.com/openbabel/openbabel/blob/master/data/UFF.prm",
-        "notes": "No standalone parameter-data license is recorded in the bundled UFF.prm header; redistribution status requires review."
+        "source_url": "https://doi.org/10.1021/ja00051a040",
+        "notes": "Parameter values are scientific constants from Rappe et al. (1992, DOI 10.1021/ja00051a040), cross-checked against BSD-3-Clause RDKit UFF parameter definitions; the implementation is original cofkit code."
       },
       "notes": [
         "UFF support remains experimental in cofkit."
@@ -154,7 +154,7 @@
           {
             "role": "parameter_table",
             "path": "_dreiding_reference.py",
-            "sha256": "48cc877472d91113d82333063d4eba32a025f42e8ddaf099f0407e6f5f9108f0",
+            "sha256": "2da41e4183d2be989aebb9a48b71c0c8f07caf5a10842d6081b5616899a5ace1",
             "provenance": "cofkit's embedded DREIDING parameter table and element representatives."
           }
         ]

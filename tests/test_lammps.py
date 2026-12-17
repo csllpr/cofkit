@@ -51,7 +51,7 @@ class LammpsTests(unittest.TestCase):
                     cif_path,
                     output_dir=output_dir,
                     settings=LammpsOptimizationSettings(
-                        forcefield="uff-openbabel-3.1.0-cofkit-1.0",
+                        forcefield="uff-standard-1992-cofkit-1.0",
                         charge_model="none",
                     ),
                 )
@@ -75,8 +75,8 @@ class LammpsTests(unittest.TestCase):
             report = json.loads(Path(result.report_path).read_text(encoding="utf-8"))
             self.assertEqual(report["n_angles"], 1)
             self.assertEqual(report["n_dihedrals"], 0)
-            self.assertEqual(report["settings"]["forcefield"], "uff-openbabel-3.1.0-cofkit-1.0")
-            self.assertEqual(result.forcefield_metadata["id"], "uff-openbabel-3.1.0-cofkit-1.0")
+            self.assertEqual(report["settings"]["forcefield"], "uff-standard-1992-cofkit-1.0")
+            self.assertEqual(result.forcefield_metadata["id"], "uff-standard-1992-cofkit-1.0")
             self.assertEqual(report["forcefield_metadata"], result.forcefield_metadata)
             self.assertEqual(report["n_atom_types"], 2)
             self.assertTrue(report["atom_type_symbols"]["1"])
@@ -850,7 +850,7 @@ class LammpsTests(unittest.TestCase):
                             "--output-dir",
                             str(output_dir),
                             "--forcefield",
-                            "uff-openbabel-3.1.0-cofkit-1.0",
+                            "uff-standard-1992-cofkit-1.0",
                             "--json",
                         ]
                     )
@@ -861,7 +861,7 @@ class LammpsTests(unittest.TestCase):
             self.assertEqual(report["n_angles"], 1)
             self.assertEqual(
                 report["settings"]["forcefield"],
-                "uff-openbabel-3.1.0-cofkit-1.0",
+                "uff-standard-1992-cofkit-1.0",
             )
             self.assertEqual(report["forcefield_metadata"]["family"], "uff")
             self.assertEqual(report["settings"]["charge_model"], "eqeq")

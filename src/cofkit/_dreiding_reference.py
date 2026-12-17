@@ -18,7 +18,7 @@ class DreidingAtomParameters:
 # per-atom X6 zeta exponent from paper Table II, retained for provenance;
 # the LJ 12-6 export does not use it. The Cu/Ni/Mg rows are UFF
 # substitutions (Rappe et al., J. Am. Chem. Soc. 1992, 114, 10024-10035,
-# DOI 10.1021/ja00051a040) transcribed from the bundled pinned UFF.prm,
+# DOI 10.1021/ja00051a040) matching cofkit's embedded UFF parameter table,
 # because those elements are outside the DREIDING paper coverage.
 DREIDING_REFERENCE_SOURCE = (
     "standard DREIDING Tables I-II (Mayo et al., J. Phys. Chem. 1990)"
@@ -70,7 +70,7 @@ DREIDING_PARAMETERS: dict[str, DreidingAtomParameters] = {
     "Fe": DreidingAtomParameters(1.285, 90.0, 4.54, 0.055, 0.0, 12.0),
     "Zn": DreidingAtomParameters(1.330, 109.471, 4.54, 0.055, 0.0, 12.0),
     # UFF substitutions for elements outside the DREIDING paper coverage
-    # (Rappe et al. 1992; values from the bundled pinned UFF.prm).
+    # (Rappe et al. 1992; matching cofkit's embedded UFF parameter table).
     "Cu": DreidingAtomParameters(1.302, 109.471, 3.495, 0.005, 0.0, 12.0),
     "Ni": DreidingAtomParameters(1.164, 90.0, 2.834, 0.015, 0.0, 12.0),
     "Mg": DreidingAtomParameters(1.421, 109.471, 3.021, 0.111, 0.0, 12.0),

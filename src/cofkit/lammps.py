@@ -24,6 +24,11 @@ from ._dreiding_reference import (
     DREIDING_REFERENCE_SOURCE,
     DreidingAtomParameters,
 )
+from ._uff_reference import (
+    UFF_PARAMETERS,
+    UFF_REFERENCE_SOURCE,
+    UffAtomParameters,
+)
 from .graspa import (
     EqeqChargeResult,
     EqeqChargeSettings,
@@ -579,19 +584,7 @@ class _OptimizationModel:
     warnings: tuple[str, ...] = ()
 
 
-@dataclass(frozen=True)
-class _UffAtomParameters:
-    r1: float
-    theta0: float
-    x1: float
-    d1: float
-    zeta: float
-    z1: float
-    vi: float
-    uj: float
-    xi: float
-    hard: float
-    radius: float
+_UffAtomParameters = UffAtomParameters
 
 
 @dataclass(frozen=True)
@@ -1484,7 +1477,7 @@ def _prepare_uff_lammps_system(parsed: _ParsedExplicitBondCif) -> _PreparedLammp
         "forcefield": "UFF",
         "atom_typing": "Open Babel UFF atom types from the explicit CIF bond graph",
         "bonded_parameters": "cofkit UFF formulas adapted from https://github.com/peteboyd/lammps_interface",
-        "nonbond_parameters": "UFF.prm plus Lorentz-Berthelot mixing",
+        "nonbond_parameters": f"{UFF_REFERENCE_SOURCE} plus Lorentz-Berthelot mixing",
     }
     uff_parameter_file = _bundled_uff_parameter_file()
     parameter_sources["reference_parameter_file"] = str(uff_parameter_file)
@@ -2422,7 +2415,7 @@ def _require_uff_support() -> None:
     try:
         _bundled_uff_parameter_sha256()
     except LammpsConfigurationError:
-        missing.append("bundled UFF.prm")
+        missing.append("bundled UFF parameter table")
     if missing:
         raise LammpsConfigurationError(
             "UFF-backed LAMMPS optimization requires these Python packages in the current environment: "
@@ -2475,20 +2468,10 @@ def _ordered_unique_uff_atom_types(
 
 @lru_cache(maxsize=1)
 def _load_uff_parameters() -> dict[str, _UffAtomParameters]:
-    parameter_file = _bundled_uff_parameter_file()
     _bundled_uff_parameter_sha256()
-    parameters: dict[str, _UffAtomParameters] = {}
-    for raw_line in parameter_file.read_text(encoding="utf-8", errors="replace").splitlines():
-        line = raw_line.strip()
-        if not line.startswith("param "):
-            continue
-        parts = line.split()
-        if len(parts) < 13:
-            continue
-        parameters[parts[1]] = _UffAtomParameters(*(float(value) for value in parts[2:13]))
-    if not parameters:
-        raise LammpsConfigurationError(f"No UFF parameter rows were parsed from {parameter_file}.")
-    return parameters
+    if not UFF_PARAMETERS:
+        raise LammpsConfigurationError("No UFF parameter rows are available in cofkit._uff_reference.")
+    return UFF_PARAMETERS
 
 
 def _build_uff_pairij_rows(

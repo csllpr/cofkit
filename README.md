@@ -128,6 +128,10 @@ Co-author contributions:
 - Shijie Tao ([@taoshijie111](https://github.com/taoshijie111)) contributed performance optimization and bug fixes for the decomposition module, plus general testing.
 - Ao Sun ([@weijin04](https://github.com/weijin04)) participated in adaptation and bug fixes of the LAMMPS Interface workflow, enabling smoother integration.
 
+## License And Third-Party Data
+
+`cofkit`'s original source code and documentation are distributed under the MIT license ([`LICENSE`](LICENSE)). Bundled third-party data files and derivatives—including MIT-licensed RASPA2/gRASPA guest templates, literature force-field parameter tables, and RCSR-derived topology nets excluded from the MIT grant—are documented in [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) and [`LICENSES/`](LICENSES/).
+
 ## Versioning
 
 `cofkit` uses calendar versioning in `YYYY.M.D` form for normal releases, for example `2026.4.7`. If a second release is needed on the same day, use a PEP 440 post-release such as `2026.4.7.post1`.

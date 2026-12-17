@@ -28,6 +28,7 @@ class ForceFieldMetadataTests(unittest.TestCase):
             supported_forcefield_selectors(),
             (
                 "uff",
+                "uff-standard-1992-cofkit-1.0",
                 "uff-openbabel-3.1.0-cofkit-1.0",
                 "dreiding",
                 "dreiding-standard-1990-cofkit-1.0",
@@ -36,9 +37,13 @@ class ForceFieldMetadataTests(unittest.TestCase):
         self.assertEqual(
             {entry.id for entry in entries},
             {
-                "uff-openbabel-3.1.0-cofkit-1.0",
+                "uff-standard-1992-cofkit-1.0",
                 "dreiding-standard-1990-cofkit-1.0",
             },
+        )
+        self.assertIs(
+            resolve_forcefield_metadata("uff-openbabel-3.1.0-cofkit-1.0"),
+            resolve_forcefield_metadata("uff"),
         )
         for family in supported_forcefield_families():
             metadata = resolve_forcefield_metadata(family)
@@ -73,7 +78,7 @@ class ForceFieldMetadataTests(unittest.TestCase):
             self.assertEqual(metadata.coverage.linkage_validation_status, "not_validated")
             self.assertTrue(metadata.parameter_source.citations[0].doi)
 
-        self.assertEqual(uff.license.status, "unreviewed")
+        self.assertEqual(uff.license.status, "verified")
         self.assertEqual(dreiding.license.status, "verified")
         self.assertIn("10.1021/ja00051a040", {citation.doi for citation in dreiding.parameter_source.citations})
 

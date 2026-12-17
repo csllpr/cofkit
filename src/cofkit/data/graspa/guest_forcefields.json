@@ -79,7 +79,7 @@
       "mixing_rule": "lorentz_berthelot",
       "supports_hybrid_guest_restart": true,
       "compatibility_note": "Uses RASPA GenericMOFs guest parameters. The framework force field is selected independently and cofkit does not restrict that pairing.",
-      "provenance_note": "The GenericMOFs 221 K and 4.100 A values are distinct from the Xe4+4 row derived from cofkit's bundled Open Babel UFF.prm."
+      "provenance_note": "The GenericMOFs 221 K and 4.100 A values are distinct from the Xe4+4 row derived from cofkit's embedded UFF Table I parameter table."
     },
     {
       "name": "Kr_GENERICMOFS",
@@ -94,7 +94,7 @@
       "mixing_rule": "lorentz_berthelot",
       "supports_hybrid_guest_restart": true,
       "compatibility_note": "Uses RASPA GenericMOFs guest parameters. The framework force field is selected independently and cofkit does not restrict that pairing.",
-      "provenance_note": "The GenericMOFs 166.4 K and 3.636 A values are distinct from the Kr4+4 row derived from cofkit's bundled Open Babel UFF.prm."
+      "provenance_note": "The GenericMOFs 166.4 K and 3.636 A values are distinct from the Kr4+4 row derived from cofkit's embedded UFF Table I parameter table."
     },
     {
       "name": "He_RASPA",

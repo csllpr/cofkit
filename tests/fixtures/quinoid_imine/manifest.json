@@ -1,0 +1,189 @@
+[
+  {
+    "label": "A",
+    "source": "hcb_synthetic_quinoid_A.cif",
+    "sha256": "ace5caa16c1087fa0e9bf068abb73d3d0b368aebee82e7d8115112de29d84af9",
+    "atoms": 212,
+    "bonds": 232,
+    "imine_bonds": 12,
+    "restored": 8,
+    "monomers": [
+      {
+        "role": "aldehyde",
+        "connectivity": 3,
+        "amount": 4,
+        "smiles": "O=Cc1ccc(-c2ccc(C=O)cc2-c2ccc(C=O)cc2)cc1"
+      },
+      {
+        "role": "amine",
+        "connectivity": 2,
+        "amount": 6,
+        "smiles": "Nc1ccc(N)cc1"
+      }
+    ],
+    "expected_cuts": [
+      [
+        0,
+        169
+      ],
+      [
+        9,
+        145
+      ],
+      [
+        17,
+        193
+      ],
+      [
+        35,
+        181
+      ],
+      [
+        44,
+        157
+      ],
+      [
+        52,
+        205
+      ],
+      [
+        70,
+        164
+      ],
+      [
+        79,
+        140
+      ],
+      [
+        87,
+        188
+      ],
+      [
+        105,
+        176
+      ],
+      [
+        114,
+        152
+      ],
+      [
+        122,
+        200
+      ]
+    ]
+  },
+  {
+    "label": "B",
+    "source": "sql_synthetic_quinoid_B.cif",
+    "sha256": "ccfbd2e90abf1c25763c8afbbb44159868d66d765bc5f0deac4f8212796371c8",
+    "atoms": 148,
+    "bonds": 162,
+    "imine_bonds": 8,
+    "restored": 4,
+    "monomers": [
+      {
+        "role": "aldehyde",
+        "connectivity": 4,
+        "amount": 2,
+        "smiles": "O=Cc1ccc(C(=C(c2ccc(C=O)cc2)c2ccc(C=O)cc2)c2ccc(C=O)cc2)cc1"
+      },
+      {
+        "role": "amine",
+        "connectivity": 2,
+        "amount": 4,
+        "smiles": "Nc1ccc(N)cc1"
+      }
+    ],
+    "expected_cuts": [
+      [
+        0,
+        129
+      ],
+      [
+        11,
+        124
+      ],
+      [
+        18,
+        100
+      ],
+      [
+        25,
+        105
+      ],
+      [
+        50,
+        141
+      ],
+      [
+        61,
+        136
+      ],
+      [
+        68,
+        112
+      ],
+      [
+        75,
+        117
+      ]
+    ]
+  },
+  {
+    "label": "C",
+    "source": "sql_synthetic_quinoid_C.cif",
+    "sha256": "06cdefbc53f1bd8459f5558b9ee494e18f2408e521e1550de411d2cf47bc07e1",
+    "atoms": 188,
+    "bonds": 206,
+    "imine_bonds": 8,
+    "restored": 4,
+    "monomers": [
+      {
+        "role": "aldehyde",
+        "connectivity": 2,
+        "amount": 4,
+        "smiles": "O=Cc1ccc(-c2ccc(C=O)cc2)cc1"
+      },
+      {
+        "role": "amine",
+        "connectivity": 4,
+        "amount": 2,
+        "smiles": "Nc1ccc(C(=C(c2ccc(N)cc2)c2ccc(N)cc2)c2ccc(N)cc2)cc1"
+      }
+    ],
+    "expected_cuts": [
+      [
+        0,
+        140
+      ],
+      [
+        11,
+        92
+      ],
+      [
+        18,
+        149
+      ],
+      [
+        25,
+        101
+      ],
+      [
+        46,
+        164
+      ],
+      [
+        57,
+        116
+      ],
+      [
+        64,
+        173
+      ],
+      [
+        71,
+        125
+      ]
+    ]
+  }
+]

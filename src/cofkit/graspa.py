@@ -19,6 +19,11 @@ from ._dreiding_reference import (
     DREIDING_PARAMETERS,
     DREIDING_REFERENCE_SOURCE,
 )
+from ._uff_reference import (
+    UFF_FRAMEWORK_TYPE_BY_ELEMENT,
+    UFF_PARAMETERS,
+    UFF_REFERENCE_SOURCE,
+)
 from .periodic_geometry import face_widths
 from .cif_checks import charge_input_geometry_report, read_ordered_structure, validate_charge_assignment
 from .cofid import ensure_cif_has_cofid_comment, read_cofid_comment_from_cif
@@ -113,18 +118,7 @@ _FLOAT_TOKEN_PATTERN = r"(?:[-+]?(?:nan|inf)|[-+]?\d*\.?\d+(?:[eE][-+]?\d+)?)"
 # derived: Lennard-Jones equilibrium distance r_min = 2^(1/6) * sigma; converts
 # UFF-tabulated r_min values into the sigma RASPA mixing-rule rows expect.
 _UFF_RMIN_TO_SIGMA_FACTOR = 2.0 ** (1.0 / 6.0)
-_UFF_FRAMEWORK_TYPE_BY_ELEMENT = {
-    "H": "H_",
-    "B": "B_2",
-    "C": "C_3",
-    "N": "N_3",
-    "O": "O_3",
-    "F": "F_",
-    "P": "P_3+3",
-    "S": "S_3+2",
-    "Cl": "Cl",
-    "Br": "Br",
-}
+_UFF_FRAMEWORK_TYPE_BY_ELEMENT = UFF_FRAMEWORK_TYPE_BY_ELEMENT
 _GRASPA_FRAMEWORK_ELEMENT_ORDER = ("H", "B", "C", "N", "O", "F", "P", "S", "Cl", "Br")
 _GRASPA_SHARED_MIXING_RULE_LINES = (
     "Ow_T4          lennard-jones    77.99902   3.1536      // Jorgensen et al. J. Chem. Phys. (1983).",
@@ -2409,22 +2403,16 @@ class _UffFrameworkParameters:
 
 @lru_cache(maxsize=1)
 def _load_uff_framework_parameters() -> dict[str, _UffFrameworkParameters]:
+    _bundled_uff_parameter_file()
     parameters: dict[str, _UffFrameworkParameters] = {}
-    for raw_line in _bundled_uff_parameter_file().read_text(encoding="utf-8", errors="replace").splitlines():
-        line = raw_line.strip()
-        if not line.startswith("param "):
-            continue
-        parts = line.split()
-        if len(parts) < 13:
-            continue
-        atom_type = parts[1]
-        if atom_type not in _UFF_FRAMEWORK_TYPE_BY_ELEMENT.values():
-            continue
-        parameters[atom_type] = _UffFrameworkParameters(x1=float(parts[4]), d1=float(parts[5]))
+    for atom_type in _UFF_FRAMEWORK_TYPE_BY_ELEMENT.values():
+        entry = UFF_PARAMETERS.get(atom_type)
+        if entry is not None:
+            parameters[atom_type] = _UffFrameworkParameters(x1=entry.x1, d1=entry.d1)
     missing = [atom_type for atom_type in _UFF_FRAMEWORK_TYPE_BY_ELEMENT.values() if atom_type not in parameters]
     if missing:
         raise GraspaConfigurationError(
-            "Packaged UFF.prm is missing one or more framework representative atom types needed for gRASPA: "
+            "Packaged UFF parameter table is missing one or more framework representative atom types needed for gRASPA: "
             + ", ".join(sorted(missing))
         )
     return parameters
@@ -2453,7 +2441,7 @@ def _graspa_framework_rows_for_forcefield(forcefield: str) -> list[str]:
             sigma = parameters.x1 / _UFF_RMIN_TO_SIGMA_FACTOR
             rows.append(
                 f"{element:<14} lennard-jones {epsilon_kelvin:10.4f} {sigma:10.5f}      "
-                "// UFF from bundled Open Babel UFF.prm"
+                f"// {UFF_REFERENCE_SOURCE}"
             )
         return rows
     raise GraspaConfigurationError(

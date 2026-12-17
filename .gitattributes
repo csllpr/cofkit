@@ -1,5 +1,5 @@
 # Preserve the bytes verified by the force-field registry on every platform.
-/src/cofkit/data/forcefields/openbabel/3.1.0/UFF.prm text eol=lf
+/src/cofkit/_uff_reference.py text eol=lf
 /src/cofkit/_dreiding_reference.py text eol=lf
 
 # Keep generated CGDs and catalog metadata reproducible across platforms.

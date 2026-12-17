@@ -551,7 +551,7 @@ class GraspaWidomTests(unittest.TestCase):
 
             self.assertTrue((run_dir / "CO2_DREIDING.def").is_file())
             mixing_rules = (run_dir / "force_field_mixing_rules.def").read_text(encoding="utf-8")
-            self.assertIn("// UFF from bundled Open Babel UFF.prm", mixing_rules)
+            self.assertIn("// standard UFF Table I (Rappe et al., J. Am. Chem. Soc. 1992)", mixing_rules)
             metadata = json.loads((run_dir / "guest_forcefield_metadata.json").read_text(encoding="utf-8"))
             self.assertEqual(metadata["framework_forcefield"], "uff")
             self.assertEqual(metadata["guests"][0]["name"], "CO2_DREIDING")
@@ -823,7 +823,7 @@ class GraspaWidomTests(unittest.TestCase):
 
             mixing_rules_text = (Path(result.widom_run_dir) / "force_field_mixing_rules.def").read_text(encoding="utf-8")
             self.assertEqual(result.widom_settings.forcefield, "uff")
-            self.assertIn("// UFF from bundled Open Babel UFF.prm", mixing_rules_text)
+            self.assertIn("// standard UFF Table I (Rappe et al., J. Am. Chem. Soc. 1992)", mixing_rules_text)
             self.assertIn("C              lennard-jones    52.8384", mixing_rules_text)
             self.assertIn("Br             lennard-jones   126.3089", mixing_rules_text)
             metadata = json.loads(
@@ -871,7 +871,7 @@ class GraspaWidomTests(unittest.TestCase):
                             "--output-dir",
                             str(output_dir),
                             "--forcefield",
-                            "uff-openbabel-3.1.0-cofkit-1.0",
+                            "uff-standard-1992-cofkit-1.0",
                             "--component",
                             "Xe_GENERICMOFS",
                             "--component",
@@ -889,7 +889,7 @@ class GraspaWidomTests(unittest.TestCase):
             self.assertEqual(report["widom_settings"]["production_cycles"], 5000)
             self.assertEqual(
                 report["widom_settings"]["forcefield"],
-                "uff-openbabel-3.1.0-cofkit-1.0",
+                "uff-standard-1992-cofkit-1.0",
             )
             self.assertEqual(report["framework_forcefield_metadata"]["family"], "uff")
             self.assertEqual(len(report["component_results"]), 2)
