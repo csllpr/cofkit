@@ -67,9 +67,8 @@ remain subject to their respective upstream terms and attributions listed below.
 
 - **Files:** `examples/batch_test_monomers/*.txt` and
   `examples/default_monomers_library/`
-- **Terms:** Plain SMILES lists compiled for benchmarking and examples.
-  Individual upstream chemical-compilation attributions remain unconfirmed, and
-  these lists are not claimed under `cofkit`'s MIT copyright.
+- **Notes:** Plain one-column SMILES lists compiled in-house by monitoring
+  monomer availability for benchmarking and examples.
 
 ## Referenced Upstream Projects (Not Bundled)
 

@@ -2,7 +2,15 @@
 
 All notable changes to `cofkit` are recorded here.
 
-Release versions use calendar versioning in `YYYY.M.D` form. The current release on `2026-12-14` is version `2026.12.14`.
+Release versions use calendar versioning in `YYYY.M.D` form. The current release on `2026-12-18` is version `2026.12.18`.
+
+## 2026.12.18
+
+### Changed
+
+- Replace the bundled Open Babel 3.1.0 `UFF.prm` file with an original embedded literature parameter module (`src/cofkit/_uff_reference.py`, Rappe et al., 1992) registered as `uff-standard-1992-cofkit-1.0` (retaining `uff-openbabel-3.1.0-cofkit-1.0` as an alias and updating `license.status` to `"verified"`).
+- Replace third-party ReDD-COFFEE bond-order test fixtures (`tests/fixtures/redd_coffee/`) with self-generated synthetic COFKit quinoid-imine regression fixtures (`tests/fixtures/quinoid_imine/`).
+- Add [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) and [`LICENSES/`](LICENSES/) (RASPA2 and gRASPA MIT notices, literature parameter attributions, and non-MIT scope notice for RCSR topology files) and package them into wheels and source distributions.
 
 ## 2026.12.14
 
